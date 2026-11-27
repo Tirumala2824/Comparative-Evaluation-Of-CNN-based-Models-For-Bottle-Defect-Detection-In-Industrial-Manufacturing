@@ -6,7 +6,7 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
 
 # Replace 'path_to_dataset_folder' with the path to your dataset folder containing subfolders for each class
-dataset_folder = 'D://python//Flask-2//Bottle_Fault_Detection//images'
+dataset_folder = os.environ.get("BOTTLE_DATASET_DIR", "images")
 classes = os.listdir(dataset_folder)
 
 # Set up a figure to display images
@@ -35,7 +35,7 @@ plt.show()
 
 
 # # Replace 'path_to_dataset_folder' with the path to your dataset folder containing subfolders for each class
-# dataset_folder = 'D://python//Flask-2//Bottle_Fault_Detection//images'
+# dataset_folder = os.environ.get("BOTTLE_DATASET_DIR", "images")
 # classes = os.listdir(dataset_folder)
 
 # Image preprocessing parameters

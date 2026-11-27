@@ -11,7 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
 
 
-data='D://python//Flask-2//Bottle_Fault_Detection//images'
+data=os.environ.get("BOTTLE_DATASET_DIR", "images")
 
 filepath=[]
 labels=[]
@@ -116,7 +116,7 @@ for i in max_iteration:
     accuracy3=accuracy_score(y_pred3,y_test)
     svm_accuracy.append(accuracy3)
     print(f'Accuracy for a SVM in {i} iterations : {accuracy3}')
-    mse_Svm=mean_squared_error(y_pred2,y_test)
+    mse_Svm=mean_squared_error(y_pred3,y_test)
     svm_loss.append(mse_Svm)
     print(f'Mean Squared Error for a SVM in {i} iterations: {mse_Svm}')
 

@@ -41,7 +41,7 @@ class SimpleCNN(nn.Module):
         return x
 
 # Set parameters and transformations
-root_directory = "D://python//Flask-2//Bottle_Fault_Detection//images"
+root_directory = os.environ.get("BOTTLE_DATASET_DIR", "images")
 batch_size = 32
 num_classes = 9
 

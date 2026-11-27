@@ -29,7 +29,7 @@
 #
 #
 # # Example root directory containing subfolders with images
-# root_directory = 'D://python//Flask-2//Bottle_Fault_Detection//images'
+# root_directory = os.environ.get("BOTTLE_DATASET_DIR", "images")
 #
 # # Image resizing
 # def resize_images(images, width, height):
@@ -142,7 +142,7 @@ from tensorflow.keras import layers, models
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
 # Define the path to the dataset
-root_directory = 'D://python//Flask-2//Bottle_Fault_Detection//images'
+root_directory = os.environ.get("BOTTLE_DATASET_DIR", "images")
 
 # Load images and labels from subfolders
 def load_images_from_folders(directory):

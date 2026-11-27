@@ -1,3 +1,4 @@
+import os
 import tensorflow as tf
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 import pandas as pd
@@ -31,7 +32,7 @@ def train_and_record_metrics(model, train_generator, validation_generator, epoch
 
 
 # Path and hyperparameters
-main_directory = 'D://python//Flask-2//Bottle_Fault_Detection//images'
+main_directory = os.environ.get("BOTTLE_DATASET_DIR", "images")
 img_width, img_height = 150, 150
 batch_size = 32
 epochs = 100

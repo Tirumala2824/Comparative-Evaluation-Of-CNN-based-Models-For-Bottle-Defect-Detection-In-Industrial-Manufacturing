@@ -3,7 +3,10 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-cnn_history=pd.read_csv('D://python//Flask-2//Ganesh_Fault_Detection//Comparsion_Accuracy_Train_and_Test//CNN_metrics.csv')
+from pathlib import Path
+
+METRICS_DIR = Path(__file__).resolve().parent
+cnn_history = pd.read_csv(METRICS_DIR / 'CNN_metrics.csv')
 
 print(cnn_history.loc[24::25])
 

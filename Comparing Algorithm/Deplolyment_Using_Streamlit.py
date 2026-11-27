@@ -1,11 +1,21 @@
 import streamlit as slt
-from Algorithm_accuracy import random_output,decision_output,logistic_output,svm_output
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-cnn_history=pd.read_csv('D://python//Flask-2//Ganesh_Fault_Detection//Comparsion_Accuracy_Train_and_Test//CNN_metrics.csv')
-ann_history=pd.read_csv('D://python//Flask-2//Ganesh_Fault_Detection//Comparsion_Accuracy_Train_and_Test//CNN_metrics.csv')
+# Classical-baseline series are produced by Algorithm_accuracy.py, which runs a
+# full training pass on import. Import it lazily so the dashboard still loads
+# when the dataset or scikit-learn is unavailable.
+try:
+    from Algorithm_accuracy import random_output, decision_output, logistic_output, svm_output
+except (ImportError, OSError):
+    random_output = decision_output = logistic_output = svm_output = None
+
+METRICS_DIR = Path(__file__).resolve().parent
+
+cnn_history = pd.read_csv(METRICS_DIR / 'CNN_metrics.csv')
+ann_history = pd.read_csv(METRICS_DIR / 'ANN_metrics.csv')
 
 print(cnn_history.loc[9::10])
 
