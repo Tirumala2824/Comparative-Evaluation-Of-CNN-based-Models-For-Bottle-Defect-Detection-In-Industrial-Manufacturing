@@ -116,8 +116,6 @@ pytest tests/
 - **Research scope only.** A production system would need versioned datasets, label
   quality controls, deterministic configuration, model and metric tracking, latency
   and hardware testing, monitoring, and a documented human-review path.
-- `Comparing Algorithm/__pycache__` is tracked and should be removed in a cleanup
-  change.
 
 ## Project governance
 
